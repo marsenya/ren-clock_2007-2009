@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0403">
+<title>Часы — реконструкция</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" width="48" height="36" aria-hidden="true"></canvas>
+<main id="stage">
+  <video id="video" src="assets/clock.mp4" muted loop playsinline autoplay preload="auto"></video>
+  <svg viewBox="0 0 960 720" aria-label="Текущее время">
+    <text id="hm" x="93" y="630" textLength="142" lengthAdjust="spacingAndGlyphs">00:00</text>
+    <text id="ss" x="236" y="630" textLength="78" lengthAdjust="spacingAndGlyphs">:00</text>
+  </svg>
+</main>
+<nav>
+  <button id="sound" type="button">🔊 Включить звук</button>
+  <button id="full" type="button">⛶ Во весь экран</button>
+  <a href="snow.html">❄ Версия со снегом</a>
+</nav>
+<footer>Некоммерческая фанатская реконструкция. Права на оригинальное оформление и музыку принадлежат правообладателям.</footer>
+<script src="script.js"></script>
+</body>
+</html>
