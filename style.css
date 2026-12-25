@@ -1,15 +1,42 @@
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:#0d0403;color:#fff;font-family:Arial,Helvetica,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#050100;color:#fff;font-family:Arial,Helvetica,sans-serif}
 #bg{position:fixed;inset:-8%;width:116%;height:116%;filter:blur(30px) brightness(.55)}
+#flakes{position:fixed;inset:0;width:100%;height:100%;display:none;pointer-events:none}
 #stage{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:min(100vw,133.333vh);width:min(100vw,133.333dvh);aspect-ratio:4/3;
+  width:min(100vw,133.333vh);width:min(100vw,133.333dvh);aspect-ratio:4/3}
+#videos{position:absolute;inset:0;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
           mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 #stage video,#stage svg{position:absolute;inset:0;width:100%;height:100%}
-text{font:700 43px "Franklin Gothic Medium","Libre Franklin",Arial,sans-serif;fill:#fff}
-#ss{fill:#f7941d}
-nav{position:fixed;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 8px;transition:opacity .4s}
-nav>*{font:14px Arial,sans-serif;color:#fff;background:#0009;border:1px solid #fff5;border-radius:99px;padding:9px 16px;text-decoration:none;cursor:pointer}
-footer{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:10px;opacity:.45;padding:0 8px;transition:opacity .4s}
+#snowy{opacity:0}
+body.snow #snowy{opacity:1}
+body.snow #plain{opacity:0}
+#minute rect{fill:#fffaf0;filter:drop-shadow(1px 1px 1px #0008)}
+#hour rect{fill:#fffdf8;filter:drop-shadow(1px 1px 2px #0008)}
+body.snow #minute rect{fill:#a5873c;opacity:.75;width:3px;x:-1.5px;filter:none}
+body.snow #hour rect{opacity:.42;filter:none}
+.time text{font:700 43px "Franklin Gothic Medium","Libre Franklin",Arial,sans-serif;fill:#fff}
+.time .ss{fill:#f7941d}
+.time.tall{display:none}
+nav{position:fixed;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 8px}
+nav button{font:14px Arial,sans-serif;color:#fff;background:#000a;border:1px solid #fff5;border-radius:99px;padding:10px 16px;cursor:pointer}
+button:disabled{opacity:.5}
+footer{position:fixed;left:0;right:0;bottom:calc(6px + env(safe-area-inset-bottom));text-align:center;font-size:10px;color:#aaa;padding:0 8px}
+.ui{transition:opacity .5s,visibility .5s}
 body.idle{cursor:none}
-body.idle nav,body.idle footer{opacity:0;pointer-events:none}
+body.idle .ui{opacity:0;visibility:hidden}
+
+/* Телефон вертикально: крупный циферблат по центру, время слева внизу */
+@media (orientation:portrait){
+  #bg{display:none}
+  body{background:radial-gradient(circle at 50% 48%,#3d1703 0,#1e0a01 35%,#050100 75%)}
+  body.snow #flakes{display:block}
+  /* диаметр циферблата = d; в кадре 960×720 он занимает 466px, центр (488,376) */
+  #stage{--d:min(72vw,52dvh);width:calc(var(--d) * 2.06);left:50%;top:48%;transform:translate(-50.83%,-52.22%)}
+  #videos{-webkit-mask-image:radial-gradient(ellipse 24.6% 32.8% at 50.83% 52.22%,#000 97%,transparent 100%);
+                  mask-image:radial-gradient(ellipse 24.6% 32.8% at 50.83% 52.22%,#000 97%,transparent 100%)}
+  .time.wide{display:none}
+  .time.tall{display:block;position:fixed;left:11vw;bottom:calc(9dvh + env(safe-area-inset-bottom));width:min(52vw,320px)}
+  nav{top:calc(16px + env(safe-area-inset-top));bottom:auto}
+  footer{bottom:calc(8px + env(safe-area-inset-bottom))}
+}

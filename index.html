@@ -3,26 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d0403">
+<meta name="theme-color" content="#050100">
 <title>Часы — реконструкция</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <canvas id="bg" width="48" height="36" aria-hidden="true"></canvas>
+<canvas id="flakes" aria-hidden="true"></canvas>
 <main id="stage">
-  <video id="video" src="assets/clock.mp4" muted loop playsinline autoplay preload="auto"></video>
-  <svg viewBox="0 0 960 720" aria-label="Текущее время">
-    <text id="hm" x="93" y="630" textLength="142" lengthAdjust="spacingAndGlyphs">00:00</text>
-    <text id="ss" x="236" y="630" textLength="78" lengthAdjust="spacingAndGlyphs">:00</text>
+  <div id="videos">
+    <video id="plain" muted loop playsinline autoplay preload="auto"></video>
+    <video id="snowy" muted loop playsinline autoplay preload="auto"></video>
+  </div>
+  <svg id="hands" viewBox="0 0 960 720" aria-hidden="true">
+    <!-- минутная: короткая тонкая черта, часовая: толстая -->
+    <g id="minute"><rect x="-3.5" y="-193" width="7" height="68" rx="2"/></g>
+    <g id="hour"><rect x="-11.5" y="-194" width="23" height="38" rx="1"/></g>
+  </svg>
+  <svg class="time wide" viewBox="0 0 960 720" aria-label="Текущее время">
+    <text class="hm" x="93" y="630" textLength="142" lengthAdjust="spacingAndGlyphs">00:00</text>
+    <text class="ss" x="236" y="630" textLength="78" lengthAdjust="spacingAndGlyphs">:00</text>
   </svg>
 </main>
-<nav>
-  <button id="sound" type="button">🔊 Включить звук</button>
-  <button id="full" type="button">⛶ Во весь экран</button>
-  <a href="snow.html">❄ Версия со снегом</a>
+<svg class="time tall" viewBox="0 0 222 42" aria-label="Текущее время">
+  <text class="hm" x="0" y="35" textLength="142" lengthAdjust="spacingAndGlyphs">00:00</text>
+  <text class="ss" x="143" y="35" textLength="78" lengthAdjust="spacingAndGlyphs">:00</text>
+</svg>
+<nav class="ui">
+  <button id="sound" type="button">🔊 Звук</button>
+  <button id="snow" type="button" disabled>❄ Снег…</button>
+  <button id="full" type="button">⛶ Экран</button>
 </nav>
-<footer>Некоммерческая фанатская реконструкция. Права на оригинальное оформление и музыку принадлежат правообладателям.</footer>
-<script src="script.js"></script>
+<footer class="ui">Некоммерческая фанатская реконструкция. Права на оригинальное оформление и музыку принадлежат правообладателям.</footer>
+<script src="script.js?v=2"></script>
 </body>
 </html>
